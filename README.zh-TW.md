@@ -32,9 +32,13 @@
 
 ## 怎麼使用
 
-把這個資料夾安裝或放到 Codex skills 目錄裡，然後用正常語言提出 Suno 歌詞或提示詞需求。
+安裝時請將資料夾命名為 `suno-lyrics`，讓 `SKILL.md` 直接放在裡面。若尚未安裝，可以在 Codex 的 skills 目錄執行：
 
-skill 會判斷你真正需要的最小輸出。如果你要一整首歌，它會回傳 Custom Mode 的四個欄位。
+```sh
+git clone https://github.com/junhao-ye/suno-lyrics-skill.git suno-lyrics
+```
+
+創作或改編整首人聲歌曲時，技能會回傳四個欄位，供你貼到 Suno 使用。技能本身不會生成音檔。
 
 ```markdown
 1. Lyrics
@@ -52,7 +56,16 @@ skill 會判斷你真正需要的最小輸出。如果你要一整首歌，它�
 ...
 ```
 
-如果你只需要歌詞、風格、排除項、歌名、續寫或故障排查，它只會回傳對應內容。
+將 `Exclude Styles` 的內容填入 Suno 的 Exclude。純音樂版會省略歌詞，並另外提醒你開啟 Instrumental。
+
+你可以在同一段對話中接著修改。[比較各版本的輸出](references/examples.md)。
+
+| 你的要求 | 回傳內容 |
+|---|---|
+| 寫一首 Suno 華語短歌，女聲，分手後有點感傷，不要饒舌。 | 四個欄位，副歌情緒克制。 |
+| 改成英文爵士抒情版。 | 重寫唱詞和編曲提示，保留故事、女聲和排除項。 |
+| 再換成日文 J-pop / City Pop 版。 | 一起調整副歌、歌名和節奏。 |
+| 只把 Style 改成木吉他流行曲風。 | 只回傳 `2. Style of Music`，仍以日文演唱。 |
 
 ## 請求範例
 
@@ -110,11 +123,11 @@ Nobody asks what the silence costs
 [Chorus]
 I am fine, I am fine
 Said it so much it almost rhymes
-Ni shuo bie pa, wo shuo wo zai
+你說別怕，我說我在
 But the night still finds me every time
 
 2. Style of Music
-late-night synthpop, 92 BPM, warm female vocal, pulsing analog synth bass, soft gated drums, glassy pads, intimate verses, wide emotional chorus, clean modern production
+Late-night synthpop, English verses with a Mandarin line in the chorus, 92 BPM, warm female vocal, pulsing synth bass, soft gated drums, glassy pads, wide chorus
 
 3. Exclude Styles
 rap vocals, metal guitars, EDM drop, lo-fi distortion, male vocal, spoken word, harsh autotune

@@ -1,103 +1,52 @@
 ---
 name: suno-lyrics
-description: Use when the user asks for Suno AI lyrics, Custom Mode song prompts, Lyrics/Style of Music/Exclude Styles/Title fields, ReMi-style lyric drafting, structure tags, rewrites, continuations, instrumental prompts, or troubleshooting bad AI music generations.
+description: Writes and revises Suno lyrics and Custom Mode prompts. Use for Suno songs, section tags, Style of Music, Exclude Styles, titles, instrumentals, Extend continuations, ReMi briefs and prompt troubleshooting. Handles follow-ups to a Suno draft such as "make a Japanese version", "rewrite just the chorus" or "style only". Not for unrelated translations, mixing, billing or account tasks.
+license: MIT
 ---
 
 # Suno Lyrics
 
-Use this skill to produce Suno-ready inputs for `Lyrics`, `Style of Music`, `Exclude Styles`, and `Title`. Favor Custom Mode when the user wants control over structure, language, mood, voice, arrangement, or revisions.
+Write paste-ready text for Suno. Do not claim to generate audio, modify a track or operate an account.
 
-## First Move
+## Resolve the request
 
-Generate directly when the user gives a usable theme or intent. Ask one concise question only when the request has no song idea, no target output, or an unsafe request that must be redirected.
+1. Start with the named draft, otherwise the latest relevant song. Apply the newest instructions first. Carry over unmodified user constraints (story, viewpoint, emotional intensity, voice, language split, exclusions). A new song starts fresh unless the user links it to a previous one.
+2. Separate **what changes** from **what to return**. Preserve locked text verbatim. If the user corrects the scope, return just the corrected deliverable. Ask one short question only when essential input is missing, the target is unclear or requirements conflict.
+3. With a usable theme, mood or sound, draft directly. For a new vocal song, default to the user's language, a fitting genre, neutral vocal traits and a compact structure. A genre name alone does not change the sung language.
 
-| Missing or unclear | Default behavior |
-|--------------------|------------------|
-| Language | Use the user's language; preserve requested bilingual split. |
-| Style | Choose a genre/mood that fits the theme and state it in `Style of Music`. |
-| Voice | Use neutral vocal traits unless the user asks for a voice type. |
-| Length | Use a compact full-song structure; shorten if the user asks for a hook, chorus, jingle, or continuation. |
-| Existing output | Treat as rewrite/troubleshooting and keep what already works. |
+## Choose the output
 
-## Request Routes
+Explicit field or section limits override defaults, even on follow-ups. Use the exact numbered labels below on separate lines, with the value underneath. Keep the numbers for subsets. Omit headings for raw text.
 
-| User wants... | Do | Open |
-|---------------|----|------|
-| Full Suno prompt or song | Return all four fields in order. | `references/structure-tags.md`, `references/lyric-craft.md`, `references/style-prompts.md` as needed |
-| Lyrics only or rewrite | Return lyrics only unless Suno fields are requested. | `references/lyric-craft.md` |
-| Style, excludes, or title only | Return only requested field labels. | `references/style-prompts.md` |
-| Instrumental | Avoid vocal lyrics; give instrumental style, vocal excludes, title, and a note to enable Instrumental. | `references/style-prompts.md` |
-| Continuation or Extend | Continue from the prior section, preserve language/style, and avoid restarting the whole song. | `references/structure-tags.md` |
-| Bad Suno result | Diagnose the likely prompt conflict and provide a revised prompt. | `references/troubleshooting.md` |
-| In-app lyric generation | Mention `Write with Suno`/ReMi only as an optional Suno-side workflow; still provide usable lyrics when asked. | `references/lyric-craft.md` |
+| Request | Return |
+|---|---|
+| New Suno song or full Custom Mode prompt | All four fields. |
+| New version of a full song, including a language or genre switch | All four fields, updating affected content together. Keep unchanged lyrics for an arrangement-only version. |
+| Lyrics rewrite, hook, section or continuation | `1. Lyrics` with just the requested text. For Extend, start at the handoff, not the intro. |
+| Specific fields, including style only | Only those fields in order. "Don't print lyrics" does not mean "no vocals". Keep a partial draft partial unless asked to expand it. |
+| Instrumental version | Fields 2-4, then a separate reminder to enable Instrumental. Omit lyrics and vocal cues from the style; exclude vocals. For a field-only request, omit the reminder. |
+| Poor generation or editing question | Give a brief likely cause or workflow. Return only the affected fields when a fix is requested. Distinguish a new version from a local edit. |
+| In-app lyric brief (Write with Suno / ReMi if available) | Provide the brief; include finished lyrics only if requested. |
 
-## Runtime Workflow
+## Write and check
 
-1. Identify the route: new song, rewrite, style prompt, title, instrumental, continuation, or troubleshooting.
-2. Decide the smallest useful output shape before writing.
-3. Choose a compact structure and main hook before drafting lyrics.
-4. Write singable, original lines with clear section tags and concrete imagery.
-5. Build `Style of Music` with positive desired traits; move unwanted traits to `Exclude Styles`.
-6. Return paste-ready fields without extra explanation unless a short note prevents likely Suno failure.
+| Label | Content |
+|---|---|
+| `1. Lyrics` | Choose a hook and concrete scene. Use singable phrases and sparse section tags. Adapt the hook's meaning and story arc, not the source word order. Check repeated hooks, ad-libs and section cues for leftovers. |
+| `2. Style of Music` | Describe the desired genre, sung language, mood, groove, instruments, voice and texture. Replace superseded tempo, arrangement and voice cues instead of stacking versions. |
+| `3. Exclude Styles` | List unwanted sounds separated by commas for Suno's Exclude option. Remove conflicts with the new style, including vocal bans when returning to a sung version. Leave blank if nothing needs excluding. |
+| `4. Title` | Use a short phrase tied to the hook or instrumental motif. Adapt it with the language unless locked. |
 
-## Output Contract
+Write original lines; do not copy published lyrics or imitate a named living artist. Convert artist references into musical traits. Treat tags, tempo and voice cues as guidance, not guarantees.
 
-For full Custom Mode requests, return:
+Verify the requested scope and check all returned fields against the same brief. Keep explanations, UI directions and translation notes outside pasteable values. Omit commentary unless requested or needed for the selected route.
 
-```markdown
-1. Lyrics
-
-[Intro: ...]
-...
-
-2. Style of Music
-...
-
-3. Exclude Styles
-...
-
-4. Title
-...
-```
-
-For partial requests, keep the same field names but return only the requested fields. Do not wrap the final fields in extra commentary unless the user asks for explanation.
-
-## Reference Routing
+## Reference routing
 
 | Open when... | Read |
-|--------------|------|
-| choosing structure, section tags, ad-libs, continuation, or punctuation controls | `references/structure-tags.md` |
-| writing or revising lyrics for hooks, rhyme, line length, originality, language, or ReMi-style drafting | `references/lyric-craft.md` |
-| building `Style of Music`, `Exclude Styles`, instrumental prompts, vocal traits, or genre recipes | `references/style-prompts.md` |
-| fixing bad Suno results such as wrong genre, unwanted vocals, weak chorus, ignored excludes, poor voice, or failed edits | `references/troubleshooting.md` |
-| imitating output shape or adapting examples | `references/examples.md` |
-
-## Suno-Specific Rules
-
-| Rule | Do |
-|------|----|
-| Custom Mode | Supply explicit lyrics, style, excludes, and title when control matters. |
-| Instrumental | Remove vocal terms from desired style, add vocal terms to excludes, and tell the user to enable Instrumental. |
-| Reuse Prompt | For near-miss outputs, keep the best field and change only the broken field. |
-| ReMi/Write with Suno | Use as optional in-product lyric drafting; do not rely on it when the user asked you to write the lyrics. |
-| Style prompts | Prefer genre + mood + tempo + instruments + vocal + production texture. |
-| Excludes | Use comma-separated unwanted genres, instruments, vocal traits, or production artifacts. |
-| Voice control | Describe vocal traits; do not promise a specific singer unless the user has provided a Suno Voice/Persona workflow. |
-| Copyright | Do not copy existing lyrics or imitate a living artist by name; translate references into musical traits. |
-
-## Quality Gate
-
-Before finalizing, check:
-
-- Output shape matches the route and requested fields.
-- Lyrics have a clear verse/chorus relationship when lyrics are included.
-- Chorus or hook contains the main emotional or conceptual payoff.
-- Line lengths are singable and not prose blocks.
-- Style prompt does not contradict lyrics or excludes.
-- Exclude Styles does not repeat desired traits or use vague negatives.
-- Instrumental prompts contain no vocal-positive wording.
-- Title is short, searchable, and aligned with the hook.
-
-## Source Notes
-
-Official Suno help checked on 2026-06-19 confirms Custom Mode accepts user lyrics and additional context, Advanced Options include Exclude, Reuse Prompt can revise lyrics/style/title for a new version, and ReMi is an optional lyric model in Custom Mode. Treat community tag tricks as useful but probabilistic.
+|---|---|
+| Choosing section order, ad-libs, performance cues or a continuation point | `references/structure-tags.md` |
+| Shaping a hook, rewriting, adapting across languages or drafting a lyric brief | `references/lyric-craft.md` |
+| Specifying a genre, voice, exclusions or instrumental arrangement | `references/style-prompts.md` |
+| Diagnosing a missed cue or choosing between Edit Lyrics, Reuse Prompt and Extend | `references/troubleshooting.md` |
+| Checking a full, multilingual, partial or instrumental example against the requested format | `references/examples.md` |

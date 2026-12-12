@@ -11,9 +11,9 @@ In scope:
 - Suno custom mode prompt fields.
 - Song structure tags, ad-libs, style prompts, excludes, and titles.
 - Prompt troubleshooting after a poor generation.
-- Original lyric rewrites and continuation support.
+- Full-song adaptations across languages and genres, targeted revisions and continuations.
 - Instrumental prompts and vocal-exclusion guidance.
-- In-app lyric workflow guidance for `Write with Suno`/ReMi when relevant.
+- Text guidance for in-app lyric drafting, new versions and edits when relevant.
 
 Out of scope:
 - Copying existing copyrighted lyrics.
@@ -24,21 +24,22 @@ Out of scope:
 ## Users And Trigger Context
 
 - Primary users: creators making AI-generated songs in Suno.
-- Common user requests: "寫一首 Suno 歌", "幫我做 Suno prompt", "lyrics/style/exclude/title", "改成副歌更洗腦", "Suno 老是跑出人聲", "我要純音樂", "幫我改 Reuse Prompt".
-- Should not trigger for: general poetry unrelated to songs, non-Suno music theory, or manual audio production.
+- Trigger on an explicit Suno writing or revision task or an in-context follow-up. See [trigger cases](SOURCES.md#description-test-set).
+- Do not infer a Suno request from a generic translation, genre name, account question or audio production task.
 
 ## Runtime Contract
 
-- Required first actions: identify the route, then use defaults unless one concise question is necessary.
-- Required outputs: full Custom Mode requests use `Lyrics`, `Style of Music`, `Exclude Styles`, and `Title`; partial requests return only requested Suno field labels.
-- Non-negotiable constraints: keep lyrics original, singable, structured, and Suno-paste-ready.
+- Identify the active draft, requested changes and output scope. Do not carry details into an unrelated song.
+- Full vocal versions keep the ordered `Lyrics`, `Style of Music`, `Exclude Styles` and `Title` contract. These are package labels, not a guarantee of identical UI wording.
+- Partial answers contain the requested values only. Full instrumentals omit lyrics, exclude vocals and separate the setup note from the fields.
+- Preserve explicit locks and compatible constraints across turns. Keep new lyrics original, singable and faithful to the requested language and emotional range.
 - Expected bundled files loaded at runtime: only the references needed for the requested branch.
 
 ## Source And Evidence Model
 
 Authoritative sources:
 - Official Suno help articles about Custom mode, custom lyrics, instrumental mode, Reuse Prompt, and Style fields.
-- Official Suno help articles about Exclude and ReMi/Write with Suno.
+- Official product guidance on Exclude, vocals and editing. Treat older feature announcements as historical unless reconfirmed.
 
 Useful improvement sources:
 - accepted user outputs.
@@ -62,9 +63,19 @@ Data that must not be stored:
 
 ## Validation
 
-- Lightweight validation: check frontmatter, reference paths, and output contract.
-- Deeper validation: test the skill against a new song request, a rewrite request, a style-only request, an instrumental request, a continuation request, and a troubleshooting request.
-- Acceptance gates: paste-ready four-field output, clear routing references, no host-specific paths, no hidden required instructions inside optional references.
+Validate the installed folder named `suno-lyrics`. Check frontmatter, direct links to each reference, relative paths and pasteable examples. The repository slug differs from the skill name.
+
+| Manual replay | Acceptance criteria |
+|---|---|
+| Full song, then two language and genre changes | All four fields on each turn. Preserve the scene, vocal brief and emotional limit. Replace stale tags and update the hook, style and title together. |
+| Style only, then chorus only | Return field 2, then field 1 with the chorus only. A new genre is not a language instruction. |
+| Bilingual version with a locked refrain | Preserve the refrain verbatim. Check the language split in lyrics and style. |
+| Instrumental, then back to vocals | Fields 2-4 plus a separate note, then all four with no conflicting vocal ban. |
+| Extend after verse two | No new intro or replay of the whole song. |
+| Wrong voice or a request to edit generated words | Target the conflict or the relevant edit workflow. Never claim that audio was edited. |
+| Missing draft or a fresh song | Ask once for essential missing input; use fresh defaults for an unrelated song. |
+
+Review text behavior separately from actual Suno output. Keep any new holdout prompts separate from examples used to tune the skill.
 
 ## Known Limitations
 

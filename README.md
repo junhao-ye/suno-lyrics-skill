@@ -34,9 +34,13 @@ It helps draft lyrics, style prompts, exclude styles, titles, continuations, ins
 
 ## How To Use
 
-Install or place this folder as a Codex skill, then ask for Suno lyrics or prompt fields in normal language.
+Install the repository contents in a skill folder named `suno-lyrics`, with `SKILL.md` directly inside it. For a manual Git install, run this from your skills directory if the destination does not already exist:
 
-The skill will choose the smallest useful output shape. If you ask for a full song, it returns all four Custom Mode fields.
+```sh
+git clone https://github.com/junhao-ye/suno-lyrics-skill.git suno-lyrics
+```
+
+Full vocal songs and their new versions return four fields. The skill prepares text to paste into Suno; it does not render audio.
 
 ```markdown
 1. Lyrics
@@ -54,7 +58,16 @@ The skill will choose the smallest useful output shape. If you ask for a full so
 ...
 ```
 
-If you only ask for lyrics, style, excludes, title, continuation, or troubleshooting, it returns only what you need.
+Use `Exclude Styles` in Suno's Exclude option. An instrumental version skips lyrics and includes a reminder to enable Instrumental.
+
+Try these follow-ups on the same draft. [Compare the outputs](references/examples.md).
+
+| Request | Result |
+|---|---|
+| Write a short Suno song in Mandarin. Female lead, bittersweet breakup, no rap. | Four fields with a restrained hook. |
+| Make an English jazz ballad version. | Rework the phrasing and arrangement, keeping the story, voice and exclusions. |
+| Now make a Japanese J-pop / city pop version. | Adapt the hook, title and groove together. |
+| Only change Style to acoustic pop. | Just `2. Style of Music`, still sung in Japanese. |
 
 ## Example Requests
 
@@ -112,11 +125,11 @@ Nobody asks what the silence costs
 [Chorus]
 I am fine, I am fine
 Said it so much it almost rhymes
-Ni shuo bie pa, wo shuo wo zai
+你說別怕，我說我在
 But the night still finds me every time
 
 2. Style of Music
-late-night synthpop, 92 BPM, warm female vocal, pulsing analog synth bass, soft gated drums, glassy pads, intimate verses, wide emotional chorus, clean modern production
+Late-night synthpop, English verses with a Mandarin line in the chorus, 92 BPM, warm female vocal, pulsing synth bass, soft gated drums, glassy pads, wide chorus
 
 3. Exclude Styles
 rap vocals, metal guitars, EDM drop, lo-fi distortion, male vocal, spoken word, harsh autotune
