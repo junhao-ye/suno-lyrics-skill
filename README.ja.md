@@ -32,9 +32,13 @@ Suno 用の歌詞と Custom Mode プロンプトを書くための Codex skill �
 
 ## 使い方
 
-このフォルダを Codex skills のディレクトリに配置またはインストールしてから、Suno の歌詞やプロンプトの要望を自然な言葉で伝えます。
+`suno-lyrics` という名前のフォルダに、`SKILL.md` が直下に来るようにインストールしてください。未インストールの場合は、Codex の skills ディレクトリで次のコマンドを実行できます。
 
-skill は必要な最小限の出力形式を判断します。フルソングを依頼した場合は、Custom Mode の4つのフィールドを返します。
+```sh
+git clone https://github.com/junhao-ye/suno-lyrics-skill.git suno-lyrics
+```
+
+歌入りの曲を一曲まるごと作る場合や、別バージョンにする場合は、Suno に貼り付けられる4つのフィールドを返します。音声自体は生成しません。
 
 ```markdown
 1. Lyrics
@@ -52,7 +56,16 @@ skill は必要な最小限の出力形式を判断します。フルソング�
 ...
 ```
 
-歌詞だけ、スタイルだけ、除外項目だけ、タイトルだけ、続きを書く、トラブルシューティングだけ、といった依頼なら、必要な部分だけを返します。
+`Exclude Styles` の内容は Suno の Exclude に入力します。インスト版では歌詞を省き、Instrumental を有効にする案内を別に添えます。
+
+同じ会話で続けて依頼できます。[各バージョンの出力を比較する](references/examples.md)。
+
+| 依頼 | 出力 |
+|---|---|
+| Suno 用に中国語の短い失恋ソングを書いて。女性ボーカルで、少し切なく、ラップなし。 | 感情を抑えたサビを含む4つのフィールド。 |
+| 英語のジャズバラードにして。 | 物語、女性ボーカル、除外指定を引き継ぎ、歌詞とアレンジを変更。 |
+| 今度は日本語の J-POP / シティポップ版にして。 | サビ、タイトル、グルーヴをまとめて変更。 |
+| Style だけアコースティックポップに変更して。 | 日本語の歌唱指定を残し、`2. Style of Music` だけを出力。 |
 
 ## 依頼例
 
@@ -110,11 +123,11 @@ Nobody asks what the silence costs
 [Chorus]
 I am fine, I am fine
 Said it so much it almost rhymes
-Ni shuo bie pa, wo shuo wo zai
+你說別怕，我說我在
 But the night still finds me every time
 
 2. Style of Music
-late-night synthpop, 92 BPM, warm female vocal, pulsing analog synth bass, soft gated drums, glassy pads, intimate verses, wide emotional chorus, clean modern production
+Late-night synthpop, English verses with a Mandarin line in the chorus, 92 BPM, warm female vocal, pulsing synth bass, soft gated drums, glassy pads, wide chorus
 
 3. Exclude Styles
 rap vocals, metal guitars, EDM drop, lo-fi distortion, male vocal, spoken word, harsh autotune

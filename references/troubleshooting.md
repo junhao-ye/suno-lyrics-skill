@@ -1,6 +1,16 @@
 # Troubleshooting
 
-Open this when fixing bad Suno outputs or improving a prompt after listening.
+Open this when fixing bad Suno outputs or deciding how to revise an existing song.
+
+## Choose the edit
+
+| Goal | Recommend when available |
+|---|---|
+| Change words in a text draft | Return the revised lines. No Suno workflow is needed. |
+| Change lyrics using an existing recording as a starting point | Use Edit Lyrics for new versions. The original stays intact; other musical details may change. |
+| Regenerate just a selected passage | Select the region in Song Editor and use Replace Section. Check the transitions; do not promise an identical take. |
+| Try another overall style, voice or title | Use Reuse Prompt, keeping the working fields and changing the intended ones before generating a new version. |
+| Continue or replace the ending | Use Extend at the last point to keep. Supply only the new ending and any requested style change. |
 
 ## Diagnosis Matrix
 
@@ -11,12 +21,11 @@ Open this when fixing bad Suno outputs or improving a prompt after listening.
 | Lyrics sound generic | Abstract wording and AI cliches | Replace with concrete images and specific actions. |
 | Vocals appear in instrumental | Vocal-related words in style or lyrics box | Remove voice terms; add `vocals, singing, choir, spoken word` to excludes. |
 | Exclude ignored | Main prompt still implies excluded sound | Remove contradictory desired traits and restate desired sound positively. |
-| Voice is wrong | Vocal traits too vague, existing audio cannot be directly changed, or no Suno Voice/Persona selected | Use clearer vocal traits for a new generation; use Reuse Prompt or Studio for existing songs. |
-| Lyrics or voice need editing after generation | Suno rendered one combined audio file | Use Reuse Prompt to make a new version; use Studio/stems only for deeper editing. |
+| Voice is wrong | Vocal tags, desired style, Vocal Gender or exclusions disagree | Align the requested voice across active cues. Check a selected Persona for conflicting style details. |
 | Song feels too slow | No tempo/energy cue | Add BPM and rhythm words such as upbeat, driving, danceable. |
 | Song feels too busy | Too many tags or genres | Reduce to one genre, one mood, three instruments. |
 | Rap lacks flow | Lines too long or end rhymes absent | Shorten bars and add internal rhyme. |
-| Language is mixed unexpectedly | Style prompt implies foreign genre/vocal | State the target language in lyrics and style. |
+| Language is mixed unexpectedly | Old ad-libs, repeated hooks or style cues survived a version change | Check all sung lines against the requested language split. Name it in the style, not in sung instructions. |
 | Ending cuts off | Too much lyric content | Shorten sections or add `[Outro]` with final line. |
 | Repeated retries do not improve | Too many variables changed at once | Change lyrics, style, or excludes one at a time and compare. |
 
@@ -25,9 +34,8 @@ Open this when fixing bad Suno outputs or improving a prompt after listening.
 1. Change one variable per retry when diagnosing.
 2. Keep a good chorus intact if only the style is wrong.
 3. Keep a good style prompt intact if only the lyrics are weak.
-4. Use Reuse Prompt for near-miss generations.
-5. If the model keeps ignoring a negative instruction, remove the conflicting positive cue and describe the desired alternative.
-6. For instrumental failures, delete all lyric text and vocal descriptors before adding vocal excludes.
+4. If the model keeps ignoring a negative instruction, remove the conflicting positive cue and describe the desired alternative.
+5. For instrumental failures, remove sung text and vocal descriptors before adding vocal excludes.
 
 ## Fast Fix Patterns
 
@@ -69,4 +77,3 @@ Replace abstract lines with place, object, action, and consequence.
 - Do not add every possible tag to force control.
 - Do not put the same unwanted word in both style and exclude fields.
 - Do not keep regenerating without changing either lyrics, style, or exclude prompt.
-- Do not promise that a text prompt can surgically edit one rendered vocal line; create a new version or use Studio features.

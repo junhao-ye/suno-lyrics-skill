@@ -10,7 +10,7 @@ Open this when writing or revising lyrics for stronger hooks, rhyme, line length
 4. Keep lines short enough to sing in one breath.
 5. Use concrete images instead of abstract emotional labels.
 6. Revise away cliches before final output.
-7. If adapting an existing draft, preserve the best hook or image and change only the weak parts.
+7. For a local rewrite, preserve the best hook or image and change only the requested parts.
 
 ## Section Jobs
 
@@ -27,7 +27,7 @@ Open this when writing or revising lyrics for stronger hooks, rhyme, line length
 
 | Problem | Fix |
 |---------|-----|
-| Lines read like prose | Break into 4-9 word phrases. |
+| Lines read like prose | Break at natural breaths. Compare matching lines by sound, not written word count. |
 | Chorus has no hook | Repeat a strong title phrase or melodic chant. |
 | Verse says the same thing twice | Replace one line with a physical image or action. |
 | Too many concepts | Keep one central metaphor or situation. |
@@ -60,19 +60,25 @@ Replace with sensory specifics:
 | "chasing dreams" | describe the actual risk or action |
 | "heart is broken" | show the habit, silence, message, or absence |
 
-## Language Notes
+## Adapt a song, not just its words
 
-- Mandarin lyrics should favor clean rhythm, vivid nouns, and repeatable hook phrases.
-- English lyrics should avoid crowded multisyllabic lines unless rap-oriented.
-- Cantonese lyrics need extra attention to natural phrasing; avoid literal Mandarin-to-Cantonese translation.
-- Bilingual songs should assign language by section or hook, not random line switching.
-- If the user wants Suno to draft inside the app, describe the lyric brief they can put into `Write with Suno`/ReMi, but still provide a finished lyric when asked.
+Identify the scene, the speaker's decision and the emotional limit. For "wistful, not devastated", let a small action show recovery instead of adding a plea to come back. Rebuild the hook first; sing the matching lines mentally before filling the verses. Use a literal translation only when requested.
+
+| Sung language | Check |
+|---|---|
+| Mandarin | Keep natural word groups together. Match the requested script; use a short, repeatable phrase instead of padding a rhyme. |
+| English | Land stressed words on the pulse. Leave room for breath or a held vowel, particularly in a slow jazz phrase. |
+| Japanese | Write idiomatic Japanese in kana and kanji. Compare mora counts across repeated phrases; keep particles with their phrases. Avoid unsolicited romaji or English ad-libs. |
+| Cantonese | Use conversational Cantonese phrasing instead of reading a Mandarin draft verbatim. |
+| Bilingual | Map languages to sections or specific lines first. Preserve a locked refrain exactly and describe the same split in the style when requested. |
+
+For a lyric-generation brief, specify the scene, point of view, language, hook idea and emotional turn. Keep that prose out of the sung text.
 
 ## Rewrite Modes
 
 | User asks for... | Change | Keep |
 |------------------|--------|------|
-| Catchier chorus | Shorten hook, repeat title phrase, sharpen rhyme. | Verse story and style unless flawed. |
+| Catchier chorus | Shorten hook, repeat title phrase, sharpen rhyme. | Leave unrelated sections alone. |
 | Less generic | Replace abstract nouns with objects, places, actions, and stakes. | Structure and emotional intent. |
 | More commercial | Add cleaner hook, simpler section jobs, stronger final chorus. | Language and core theme. |
 | Same song, new verse | Match meter, perspective, and rhyme density. | Existing chorus and title. |
@@ -80,6 +86,6 @@ Replace with sensory specifics:
 
 ## Safety And Originality
 
-- Do not reproduce existing song lyrics.
+- Work from original or user-supplied text; do not retrieve missing lyrics from published songs.
 - If the user asks for a named artist's style, translate it into neutral traits such as tempo, instrumentation, era, vocal energy, and production texture.
 - For parody or homage, keep wording and melody-independent phrasing original.
